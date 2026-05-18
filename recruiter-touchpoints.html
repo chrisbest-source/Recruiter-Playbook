@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter touchpoints & objectives</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #ffffff;
+      --bg2:       #f7f6f2;
+      --bg3:       #f1efe8;
+      --text:      #1a1a18;
+      --text2:     #5f5e5a;
+      --text3:     #888780;
+      --border:    rgba(0,0,0,0.1);
+      --border2:   rgba(0,0,0,0.18);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #1c1c1a;
+        --bg2:     #242422;
+        --bg3:     #2c2c2a;
+        --text:    #e8e6de;
+        --text2:   #9c9a92;
+        --text3:   #6a6860;
+        --border:  rgba(255,255,255,0.1);
+        --border2: rgba(255,255,255,0.18);
+      }
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg2);
+      color: var(--text);
+      padding: 32px 20px 60px;
+      min-height: 100vh;
+    }
+
+    .page-header {
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .page-sub {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    .obj-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .obj-pill {
+      font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 20px;
+      cursor: pointer; border: 1.5px solid transparent;
+      transition: opacity 0.15s; user-select: none;
+    }
+    .obj-pill.dimmed { opacity: 0.3; }
+
+    .export-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .export-btn {
+      font-size: 12px; padding: 6px 14px; border-radius: var(--radius-md);
+      border: 0.5px solid var(--border2); background: var(--bg);
+      color: var(--text); cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--font);
+    }
+    .export-btn:hover { background: var(--bg3); }
+    .export-confirm { font-size: 12px; color: var(--text2); opacity: 0; transition: opacity 0.3s; }
+    .export-confirm.show { opacity: 1; }
+
+    .tp-card {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      margin-bottom: 10px; overflow: hidden;
+      transition: opacity 0.2s;
+    }
+    .tp-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 16px; cursor: pointer;
+    }
+    .tp-header:hover { background: var(--bg2); }
+    .tp-num {
+      font-size: 11px; font-weight: 500; min-width: 22px; height: 22px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--text2); background: var(--bg3); flex-shrink: 0;
+    }
+    .tp-title { font-size: 14px; font-weight: 500; color: var(--text); flex: 1; }
+    .tp-stage {
+      font-size: 11px; padding: 3px 9px; border-radius: 12px;
+      background: var(--bg3); color: var(--text2); white-space: nowrap;
+    }
+    .tp-chevron { font-size: 14px; color: var(--text3); transition: transform 0.2s; flex-shrink: 0; }
+    .tp-chevron.open { transform: rotate(180deg); }
+    .tp-medium-icon { font-size: 14px; color: var(--text3); margin-right: 2px; opacity: 0.6; }
+
+    .tp-body { padding: 0 16px 16px; display: none; }
+    .tp-body.open { display: block; }
+
+    .medium-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 13px; border-radius: var(--radius-md);
+      background: var(--bg2); border: 0.5px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .medium-icon { font-size: 15px; color: var(--text2); margin-top: 2px; flex-shrink: 0; }
+    .medium-label {
+      font-size: 10px; font-weight: 600; color: var(--text3);
+      text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px;
+    }
+
+    .editable {
+      font-size: 13px; color: var(--text2); line-height: 1.6;
+      outline: none; cursor: text;
+      border-radius: 4px; padding: 1px 3px; margin: -1px -3px;
+      display: block;
+    }
+    .editable:focus {
+      background: var(--bg);
+      box-shadow: 0 0 0 2px var(--border2);
+      color: var(--text);
+    }
+
+    .obj-rows { display: flex; flex-direction: column; gap: 8px; }
+    .obj-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 13px; border-radius: var(--radius-md);
+      border: 0.5px solid transparent;
+    }
+    .obj-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .obj-label { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+
+    .edit-hint { font-size: 11px; color: var(--text3); margin-top: 10px; text-align: right; }
+
+    /* Objective color tokens — light */
+    .o1-pill  { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
+    .o1-bg    { background: #EEEDFE; border-color: #AFA9EC; }
+    .o1-dot   { background: #534AB7; }
+    .o1-lbl   { color: #3C3489; }
+
+    .o2-pill  { background: #E1F5EE; color: #085041; border-color: #5DCAA5; }
+    .o2-bg    { background: #E1F5EE; border-color: #5DCAA5; }
+    .o2-dot   { background: #1D9E75; }
+    .o2-lbl   { color: #085041; }
+
+    .o3-pill  { background: #FAECE7; color: #712B13; border-color: #F0997B; }
+    .o3-bg    { background: #FAECE7; border-color: #F0997B; }
+    .o3-dot   { background: #D85A30; }
+    .o3-lbl   { color: #712B13; }
+
+    .o4-pill  { background: #FBEAF0; color: #72243E; border-color: #ED93B1; }
+    .o4-bg    { background: #FBEAF0; border-color: #ED93B1; }
+    .o4-dot   { background: #D4537E; }
+    .o4-lbl   { color: #72243E; }
+
+    @media (prefers-color-scheme: dark) {
+      .o1-pill  { background: #3C3489; color: #CECBF6; border-color: #534AB7; }
+      .o1-bg    { background: #26215C; border-color: #534AB7; }
+      .o1-dot   { background: #AFA9EC; }
+      .o1-lbl   { color: #CECBF6; }
+
+      .o2-pill  { background: #085041; color: #9FE1CB; border-color: #1D9E75; }
+      .o2-bg    { background: #04342C; border-color: #1D9E75; }
+      .o2-dot   { background: #5DCAA5; }
+      .o2-lbl   { color: #9FE1CB; }
+
+      .o3-pill  { background: #712B13; color: #F5C4B3; border-color: #D85A30; }
+      .o3-bg    { background: #4A1B0C; border-color: #D85A30; }
+      .o3-dot   { background: #F0997B; }
+      .o3-lbl   { color: #F5C4B3; }
+
+      .o4-pill  { background: #72243E; color: #F4C0D1; border-color: #D4537E; }
+      .o4-bg    { background: #4B1528; border-color: #D4537E; }
+      .o4-dot   { background: #ED93B1; }
+      .o4-lbl   { color: #F4C0D1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">Recruiter touchpoints & objectives</div>
+  <div class="page-sub">Seven key moments in the candidate journey, mapped to four core recruiter objectives. Filter by objective or expand each touchpoint to explore the guidance. Click any description to edit.</div>
+</div>
+
+<div class="container">
+
+  <div class="obj-legend">
+    <div class="obj-pill o1-pill" data-obj="o1" onclick="toggleFilter('o1',this)">Deliver high-quality candidates</div>
+    <div class="obj-pill o2-pill" data-obj="o2" onclick="toggleFilter('o2',this)">Spark a candidate's inspiration</div>
+    <div class="obj-pill o3-pill" data-obj="o3" onclick="toggleFilter('o3',this)">Position us for an accepted offer</div>
+    <div class="obj-pill o4-pill" data-obj="o4" onclick="toggleFilter('o4',this)">Oversee an excellent experience</div>
+  </div>
+
+  <div class="export-bar">
+    <button class="export-btn" onclick="exportContent()">
+      <i class="ti ti-copy"></i> Copy all content
+    </button>
+    <span class="export-confirm" id="export-confirm">Copied — paste it somewhere safe</span>
+  </div>
+
+  <div id="tp-list"></div>
+
+</div>
+
+<script>
+const OBJS = {
+  o1: { label: "Deliver high-quality candidates", cls: "o1" },
+  o2: { label: "Spark a candidate's inspiration",  cls: "o2" },
+  o3: { label: "Position us for an accepted offer",  cls: "o3" },
+  o4: { label: "Oversee an excellent experience",    cls: "o4" },
+};
+
+const TPS = [
+  {
+    num: 1, title: "Pre-screener outreach", stage: "Before screener",
+    medium: { icon: "ti-mail", label: "Friendly email",
+      desc: "See other section on \"Messaging\" " },
+    objectives: [
+      { id: "o2", desc: "Make a strong first impression on behalf of the company. Lead with thoughtfulness about the candidate and the opportunity. Before you sell the candidate, make sure you yourself are sold. Frame the opportunity compellingly before any formal evaluation begins." },
+      { id: "o4", desc: "Have a clear call-to-action. Handle candidate responses with urgency. " },
+    ]
+  },
+  {
+    num: 2, title: "The screener call", stage: "Screener",
+    medium: { icon: "ti-phone", label: "Phone or video call (30 min)",
+      desc: "Always a live conversation. Phone is fine and often preferred by candidates who are currently employed. Video is better to establish rapport, but silver lining of a phone screener is that it makes it easier to text a candidate later. Aim for 30 minutes; protect at least 10 for the candidate to ask questions. " },
+    objectives: [
+      { id: "o1", desc: "Qualify on the dimensions the hiring team cares about most. Be selective and only advance candidates who genuinely fit and who you're excited to introduce to your hiring manager." },
+      { id: "o2", desc: "This is the most important part of the screener call. Ensure you know why this role should be appealing to the right candidate and that you can pitch the role in a number of different ways. Use your questions earlier on (e.g. about what a candidate is looking for in their next role) to position the role in the way that will be most attractive to the candidate. " },
+      { id: "o3", desc: "Begin building a picture of what will ultimately drive this candidate's decision: what excites them, what did they love in previous employers, what they're leaving behind, what they'd need to say yes." },
+    ]
+  },
+  {
+    num: 3, title: "Post-screener brief", stage: "After screener",
+    medium: { icon: "ti-mail", label: "Email (candidate) + internal debrief",
+      desc: "Two distinct actions: (1) For the candidate: a prompt, warm email within 24 hours confirming next steps and timeline. (2) For the hiring manager: a structured internal note covering highlights, comp, competing offers, motivations, and any flags. " },
+    objectives: [
+      { id: "o3", desc: "Share what excited the candidate and what questions they had. This helps the HM tailor their conversation and avoid re-covering ground." },
+      { id: "o4", desc: "Give the candidate a clear next-steps update and timeline so they don't go dark or lose momentum while waiting." },
+    ]
+  },
+  {
+    num: 4, title: "Post-HM check-in", stage: "After HM interview",
+    medium: { icon: "ti-device-mobile", label: "Call preferred; email if necessary",
+      desc: "Try to get the candidate on the phone here. You're more likely to get actionable nuggets that way, i.e. candor and emotional tone that doesn't come through in text. Text first (if you have their mobile) offering a call. If the candidate is unresponsive or declines, a short personal email offering a call also works." },
+    objectives: [
+      { id: "o2", desc: "Gauge genuine enthusiasm while it's fresh. Candidates are often more candid with the recruiter than with the HM. Surface what lit them up and what they still have questions / concerns over." },
+      { id: "o3", desc: "Pinpoint both any new concerns or unanswered questions the candidate is sitting with. Catch a faltering candidacy before it goes silent." },
+      { id: "o4", desc: "Close the loop on the HM interview experience. A quick, warm check-in reinforces that the candidate is valued and that the process is attentive." },
+    ]
+  },
+  {
+    num: 5, title: "Skills test briefing", stage: "Before skills test",
+    medium: { icon: "ti-mail", label: "Email with offer of a call",
+      desc: "A detailed briefing email is appropriate here; candidates want something they can re-read before they start the test. Cover format, timing, what's being evaluated, and any practical tips. Always offer a short call for questions; some candidates won't need it but will appreciate the offer. " },
+    objectives: [
+      { id: "o1", desc: "Ensure the candidate understands what the test is actually evaluating and how to approach it so performance reflects true ability, not confusion about format or expectations." },
+      { id: "o4", desc: "Contextualize why the test exists and what good looks like. Confirm logistics clearly: timing, format, who's involved, what to prepare. Eliminating ambiguity here prevents a poor experience from a process that is otherwise strong." },
+    ]
+  },
+  {
+    num: 6, title: "Final round prep", stage: "Before final panel",
+    medium: { icon: "ti-phone", label: "Live call (mandatory)",
+      desc: "This must be a live conversation, even if the hiring manager also wants to debrief with the candidate. There is too much to communicate and too much to learn for this to be an email. You're briefing the candidate on the panel, the format, and simultaneously gathering the intelligence you need to close (or just the latter if the hiring manager wants to do the final round prep). An email follow-up after the call to confirm panelist names and titles is a nice touch, but the conversation itself should not be skipped." },
+    objectives: [
+      { id: "o3", desc: "Gather closing intelligence. What does this candidate still need to hear to say yes? What outstanding questions or reservations do they have? What other processes are they in? What are the timelines of those processes? What do they like about those other opportunities? You're building the close before the offer exists." },
+      { id: "o4", desc: "Help them understand the logistics of the panel round. Share best tips ahead of time: (1) come prepared with stories that clearly demonstrate your impact / success - think ahead of time about what examples best show their value to their org, and (2) be vulnerable and share what was actually hard - the panel won't trust the rest of your answers if you don't actually talk about the tough stuff. Set accurate expectations for timing and next steps post-panel, so the candidate isn't left anxious in the decision window." },
+    ]
+  },
+  {
+    num: 7, title: "Post-final debrief + offer", stage: "After final panel",
+    medium: { icon: "ti-message", label: "Text (after offer delivery)",
+      desc: "Assuming the hiring manager makes the offer, follow-up with a text as soon as possible to the completion of the offer call. Congratulate them! Offer to get on the phone with a candidate and talk through any remaining questions they might have. " },
+    objectives: [
+      { id: "o2", desc: "Help the hiring manager present the opportunity in a way that accounts for what you've learned about the candidate's motivations. Echo these themes in your conversation with the candidate; push the right buttons. " },
+      { id: "o3", desc: "Handle objections in real time. Use everything gathered across prior touchpoints to address hesitations directly and personally. If there's a competing offer, this is where you compete." },
+    ]
+  },
+];
+
+let activeFilters = new Set();
+let openCards = new Set([1]);
+let store = {};
+
+TPS.forEach(tp => {
+  store[`medium-${tp.num}`] = tp.medium.desc;
+  tp.objectives.forEach(obj => {
+    store[`${tp.num}-${obj.id}`] = obj.desc;
+  });
+});
+
+function save(key, el) { store[key] = el.innerText; }
+
+function exportContent() {
+  document.querySelectorAll('[contenteditable]').forEach(el => {
+    const key = el.dataset.key;
+    if (key) store[key] = el.innerText;
+  });
+  const output = JSON.stringify(store, null, 2);
+  navigator.clipboard.writeText(output).then(() => {
+    const el = document.getElementById('export-confirm');
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3000);
+  });
+}
+
+function toggleFilter(id, el) {
+  if (activeFilters.has(id)) activeFilters.delete(id);
+  else activeFilters.add(id);
+  document.querySelectorAll('.obj-pill').forEach(p => {
+    if (activeFilters.size === 0) p.classList.remove('dimmed');
+    else p.classList.toggle('dimmed', !activeFilters.has(p.dataset.obj));
+  });
+  renderCards();
+}
+
+function toggleCard(num) {
+  if (openCards.has(num)) openCards.delete(num);
+  else openCards.add(num);
+  renderCards();
+}
+
+function renderCards() {
+  const list = document.getElementById('tp-list');
+  let html = '';
+
+  for (const tp of TPS) {
+    const isOpen = openCards.has(tp.num);
+    const visibleObjs = activeFilters.size === 0 ? tp.objectives : tp.objectives.filter(o => activeFilters.has(o.id));
+    const isCardDimmed = activeFilters.size > 0 && visibleObjs.length === 0;
+
+    html += `<div class="tp-card" style="opacity:${isCardDimmed ? 0.3 : 1}">`;
+    html += `<div class="tp-header" onclick="toggleCard(${tp.num})">
+      <div class="tp-num">${tp.num}</div>
+      <div class="tp-title">${tp.title}</div>
+      <div class="tp-stage">${tp.stage}</div>
+      <i class="ti ${tp.medium.icon} tp-medium-icon"></i>
+      <i class="ti ti-chevron-down tp-chevron${isOpen ? ' open' : ''}"></i>
+    </div>`;
+
+    if (isOpen) {
+      const mKey = `medium-${tp.num}`;
+      html += `<div class="tp-body open">
+        <div class="medium-row">
+          <i class="ti ${tp.medium.icon} medium-icon"></i>
+          <div style="flex:1">
+            <div class="medium-label">${tp.medium.label}</div>
+            <div class="editable" contenteditable="true" data-key="${mKey}"
+              onblur="save('${mKey}',this)"
+              onclick="event.stopPropagation()"
+            >${store[mKey]}</div>
+          </div>
+        </div>
+        <div class="obj-rows">`;
+
+      for (const obj of visibleObjs) {
+        const o = OBJS[obj.id];
+        const key = `${tp.num}-${obj.id}`;
+        html += `<div class="obj-row o${o.cls.slice(1)}-bg">
+          <div class="obj-dot o${o.cls.slice(1)}-dot"></div>
+          <div style="flex:1">
+            <div class="obj-label o${o.cls.slice(1)}-lbl">${o.label}</div>
+            <div class="editable" contenteditable="true" data-key="${key}"
+              onblur="save('${key}',this)"
+              onclick="event.stopPropagation()"
+            >${store[key]}</div>
+          </div>
+        </div>`;
+      }
+
+      if (visibleObjs.length === 0) {
+        html += `<div style="font-size:12px;color:var(--text3);padding:4px 0">No objectives match the current filter.</div>`;
+      }
+
+      html += `</div><div class="edit-hint">Click any description to edit</div></div>`;
+    }
+
+    html += `</div>`;
+  }
+
+  list.innerHTML = html;
+}
+
+renderCards();
+</script>
+</body>
+</html>
