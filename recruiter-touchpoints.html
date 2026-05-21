@@ -43,21 +43,9 @@
       min-height: 100vh;
     }
 
-    .page-header {
-      max-width: 760px;
-      margin: 0 auto 28px;
-    }
-    .page-title {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .page-sub {
-      font-size: 14px;
-      color: var(--text2);
-      line-height: 1.6;
-    }
+    .page-header { max-width: 760px; margin: 0 auto 28px; }
+    .page-title { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .page-sub { font-size: 14px; color: var(--text2); line-height: 1.6; }
 
     .container { max-width: 760px; margin: 0 auto; }
 
@@ -117,10 +105,18 @@
       margin-bottom: 10px;
     }
     .medium-icon { font-size: 15px; color: var(--text2); margin-top: 2px; flex-shrink: 0; }
+    .medium-inner { flex: 1; }
     .medium-label {
       font-size: 10px; font-weight: 600; color: var(--text3);
       text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px;
     }
+    .medium-timing {
+      display: flex; align-items: flex-start; gap: 6px;
+      margin-top: 7px; padding-top: 7px;
+      border-top: 0.5px solid var(--border);
+    }
+    .timing-icon { font-size: 13px; color: var(--text3); margin-top: 1px; flex-shrink: 0; }
+    .timing-label { font-size: 10px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1px; }
 
     .editable {
       font-size: 13px; color: var(--text2); line-height: 1.6;
@@ -142,25 +138,20 @@
     }
     .obj-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
     .obj-label { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
-
     .edit-hint { font-size: 11px; color: var(--text3); margin-top: 10px; text-align: right; }
 
-    /* Objective color tokens — light */
     .o1-pill  { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
     .o1-bg    { background: #EEEDFE; border-color: #AFA9EC; }
     .o1-dot   { background: #534AB7; }
     .o1-lbl   { color: #3C3489; }
-
     .o2-pill  { background: #E1F5EE; color: #085041; border-color: #5DCAA5; }
     .o2-bg    { background: #E1F5EE; border-color: #5DCAA5; }
     .o2-dot   { background: #1D9E75; }
     .o2-lbl   { color: #085041; }
-
     .o3-pill  { background: #FAECE7; color: #712B13; border-color: #F0997B; }
     .o3-bg    { background: #FAECE7; border-color: #F0997B; }
     .o3-dot   { background: #D85A30; }
     .o3-lbl   { color: #712B13; }
-
     .o4-pill  { background: #FBEAF0; color: #72243E; border-color: #ED93B1; }
     .o4-bg    { background: #FBEAF0; border-color: #ED93B1; }
     .o4-dot   { background: #D4537E; }
@@ -171,17 +162,14 @@
       .o1-bg    { background: #26215C; border-color: #534AB7; }
       .o1-dot   { background: #AFA9EC; }
       .o1-lbl   { color: #CECBF6; }
-
       .o2-pill  { background: #085041; color: #9FE1CB; border-color: #1D9E75; }
       .o2-bg    { background: #04342C; border-color: #1D9E75; }
       .o2-dot   { background: #5DCAA5; }
       .o2-lbl   { color: #9FE1CB; }
-
       .o3-pill  { background: #712B13; color: #F5C4B3; border-color: #D85A30; }
       .o3-bg    { background: #4A1B0C; border-color: #D85A30; }
       .o3-dot   { background: #F0997B; }
       .o3-lbl   { color: #F5C4B3; }
-
       .o4-pill  { background: #72243E; color: #F4C0D1; border-color: #D4537E; }
       .o4-bg    { background: #4B1528; border-color: #D4537E; }
       .o4-dot   { background: #ED93B1; }
@@ -193,7 +181,7 @@
 
 <div class="page-header">
   <div class="page-title">Recruiter touchpoints & objectives</div>
-  <div class="page-sub">Seven key moments in the candidate journey, mapped to four core recruiter objectives. Filter by objective or expand each touchpoint to explore the guidance. Click any description to edit.</div>
+  <div class="page-sub">Eight key moments in the candidate journey, mapped to four core recruiter objectives. Filter by objective or expand each touchpoint to explore the guidance. Click any description to edit.</div>
 </div>
 
 <div class="container">
@@ -226,37 +214,37 @@ const OBJS = {
 
 const TPS = [
   {
-    num: 1, title: "Pre-screener outreach", stage: "Before screener",
-    medium: { icon: "ti-mail", label: "Friendly email",
-      desc: "See other section on \"Messaging\" " },
+    num: 1, title: "Pre-R0 outreach", stage: "Before R0",
+    medium: { icon: "ti-mail", label: "Friendly email", desc: "See other section on \"Messaging\"" },
+    timing: "No fixed SLA — this touchpoint starts the clock on the rest of the process.",
     objectives: [
       { id: "o2", desc: "Make a strong first impression on behalf of the company. Lead with thoughtfulness about the candidate and the opportunity. Before you sell the candidate, make sure you yourself are sold. Frame the opportunity compellingly before any formal evaluation begins." },
-      { id: "o4", desc: "Have a clear call-to-action. Handle candidate responses with urgency. " },
+      { id: "o4", desc: "Have a clear call-to-action. Handle candidate responses with urgency." },
     ]
   },
   {
-    num: 2, title: "The screener call", stage: "Screener",
-    medium: { icon: "ti-phone", label: "Phone or video call (30 min)",
-      desc: "Always a live conversation. Phone is fine and often preferred by candidates who are currently employed. Video is better to establish rapport, but silver lining of a phone screener is that it makes it easier to text a candidate later. Aim for 30 minutes; protect at least 10 for the candidate to ask questions. " },
+    num: 2, title: "R0", stage: "Screener",
+    medium: { icon: "ti-phone", label: "Phone or video call (30 min)", desc: "Always a live conversation. Phone is fine and often preferred by candidates who are currently employed. Video is better to establish rapport, but silver lining of a phone screener is that it makes it easier to text a candidate later. Aim for 30 minutes; protect at least 10 for the candidate to ask questions." },
+    timing: "Schedule ASAP within candidate availability.",
     objectives: [
       { id: "o1", desc: "Qualify on the dimensions the hiring team cares about most. Be selective and only advance candidates who genuinely fit and who you're excited to introduce to your hiring manager." },
-      { id: "o2", desc: "This is the most important part of the screener call. Ensure you know why this role should be appealing to the right candidate and that you can pitch the role in a number of different ways. Use your questions earlier on (e.g. about what a candidate is looking for in their next role) to position the role in the way that will be most attractive to the candidate. " },
+      { id: "o2", desc: "This is the most important part of the screener call. Ensure you know why this role should be appealing to the right candidate and that you can pitch the role in a number of different ways. Use your questions earlier on (e.g. about what a candidate is looking for in their next role) to position the role in the way that will be most attractive to the candidate." },
       { id: "o3", desc: "Begin building a picture of what will ultimately drive this candidate's decision: what excites them, what did they love in previous employers, what they're leaving behind, what they'd need to say yes." },
     ]
   },
   {
-    num: 3, title: "Post-screener brief", stage: "After screener",
-    medium: { icon: "ti-mail", label: "Email (candidate) + internal debrief",
-      desc: "Two distinct actions: (1) For the candidate: a prompt, warm email within 24 hours confirming next steps and timeline. (2) For the hiring manager: a structured internal note covering highlights, comp, competing offers, motivations, and any flags. " },
+    num: 3, title: "Post-R0 brief", stage: "After R0",
+    medium: { icon: "ti-mail", label: "Email (candidate) + internal debrief", desc: "Two distinct actions: (1) For the candidate: a prompt, warm email within 24 hours confirming next steps and timeline. (2) For the hiring manager: a structured internal note covering highlights, comp, competing offers, motivations, and any flags." },
+    timing: "Candidate email within 24 hours of the R0. HM debrief before R1 is scheduled — same day or next morning while it's fresh.",
     objectives: [
       { id: "o3", desc: "Share what excited the candidate and what questions they had. This helps the HM tailor their conversation and avoid re-covering ground." },
       { id: "o4", desc: "Give the candidate a clear next-steps update and timeline so they don't go dark or lose momentum while waiting." },
     ]
   },
   {
-    num: 4, title: "Post-HM check-in", stage: "After HM interview",
-    medium: { icon: "ti-device-mobile", label: "Call preferred; email if necessary",
-      desc: "Try to get the candidate on the phone here. You're more likely to get actionable nuggets that way, i.e. candor and emotional tone that doesn't come through in text. Text first (if you have their mobile) offering a call. If the candidate is unresponsive or declines, a short personal email offering a call also works." },
+    num: 4, title: "Post-R1 check-in", stage: "After R1",
+    medium: { icon: "ti-device-mobile", label: "Call preferred; email if necessary", desc: "Try to get the candidate on the phone here. You're more likely to get actionable nuggets that way, i.e. candor and emotional tone that doesn't come through in text. Text first (if you have their mobile) offering a call. If the candidate is unresponsive or declines, a short personal email offering a call also works." },
+    timing: "Within 24 hours of the R1 completing (our SLA for hiring managers), or as soon as HM feedback comes back — whichever is sooner.",
     objectives: [
       { id: "o2", desc: "Gauge genuine enthusiasm while it's fresh. Candidates are often more candid with the recruiter than with the HM. Surface what lit them up and what they still have questions / concerns over." },
       { id: "o3", desc: "Pinpoint both any new concerns or unanswered questions the candidate is sitting with. Catch a faltering candidacy before it goes silent." },
@@ -264,29 +252,39 @@ const TPS = [
     ]
   },
   {
-    num: 5, title: "Skills test briefing", stage: "Before skills test",
-    medium: { icon: "ti-mail", label: "Email with offer of a call",
-      desc: "A detailed briefing email is appropriate here; candidates want something they can re-read before they start the test. Cover format, timing, what's being evaluated, and any practical tips. Always offer a short call for questions; some candidates won't need it but will appreciate the offer. " },
+    num: 5, title: "R2 briefing", stage: "Before R2",
+    medium: { icon: "ti-mail", label: "Email with offer of a call", desc: "A detailed briefing email is appropriate here; candidates want something they can re-read before they start the test. Cover format, timing, what's being evaluated, and any practical tips. Always offer a short call for questions; some candidates won't need it but will appreciate the offer." },
+    timing: "At least 48 hours before the skills test begins, so the candidate has time to prepare. If the test has two parts, flag both with timing in the briefing.",
     objectives: [
       { id: "o1", desc: "Ensure the candidate understands what the test is actually evaluating and how to approach it so performance reflects true ability, not confusion about format or expectations." },
       { id: "o4", desc: "Contextualize why the test exists and what good looks like. Confirm logistics clearly: timing, format, who's involved, what to prepare. Eliminating ambiguity here prevents a poor experience from a process that is otherwise strong." },
     ]
   },
   {
-    num: 6, title: "Final round prep", stage: "Before final panel",
-    medium: { icon: "ti-phone", label: "Live call (mandatory)",
-      desc: "This must be a live conversation, even if the hiring manager also wants to debrief with the candidate. There is too much to communicate and too much to learn for this to be an email. You're briefing the candidate on the panel, the format, and simultaneously gathering the intelligence you need to close (or just the latter if the hiring manager wants to do the final round prep). An email follow-up after the call to confirm panelist names and titles is a nice touch, but the conversation itself should not be skipped." },
+    num: 6, title: "Post-R2 check-in", stage: "After R2",
+    medium: { icon: "ti-device-mobile", label: "Call preferred; email if necessary", desc: "Same approach as the post-R1 check-in. Try to get the candidate on the phone — emotional tone and candor don't come through in text. Text first if you have their mobile, and offer a call. A short personal email works if they're unresponsive." },
+    timing: "Within 24 hours of test submission or the final proctored session, whichever comes last.",
+    objectives: [
+      { id: "o2", desc: "Gauge how the candidate felt about the test and the process so far. The skills test is often the most anxiety-inducing stage — a warm check-in here goes a long way toward maintaining enthusiasm." },
+      { id: "o3", desc: "Surface any new reservations or competing timelines that have emerged. Candidates sometimes make decisions during the test window — don't let this stage go silent." },
+      { id: "o4", desc: "Set expectations for next steps and timing so the candidate isn't left in a vacuum after submitting." },
+    ]
+  },
+  {
+    num: 7, title: "R3 prep", stage: "Before R3",
+    medium: { icon: "ti-phone", label: "Live call (mandatory)", desc: "This must be a live conversation, even if the hiring manager also wants to debrief with the candidate. There is too much to communicate and too much to learn for this to be an email. You're briefing the candidate on the panel, the format, and simultaneously gathering the intelligence you need to close (or just the latter if the hiring manager wants to do the final round prep). An email follow-up after the call to confirm panelist names and titles is a nice touch, but the conversation itself should not be skipped." },
+    timing: "48–72 hours before the panel. Not closer — candidates need time to sit with the panelist context and prepare their examples.",
     objectives: [
       { id: "o3", desc: "Gather closing intelligence. What does this candidate still need to hear to say yes? What outstanding questions or reservations do they have? What other processes are they in? What are the timelines of those processes? What do they like about those other opportunities? You're building the close before the offer exists." },
       { id: "o4", desc: "Help them understand the logistics of the panel round. Share best tips ahead of time: (1) come prepared with stories that clearly demonstrate your impact / success - think ahead of time about what examples best show their value to their org, and (2) be vulnerable and share what was actually hard - the panel won't trust the rest of your answers if you don't actually talk about the tough stuff. Set accurate expectations for timing and next steps post-panel, so the candidate isn't left anxious in the decision window." },
     ]
   },
   {
-    num: 7, title: "Post-final debrief + offer", stage: "After final panel",
-    medium: { icon: "ti-message", label: "Text (after offer delivery)",
-      desc: "Assuming the hiring manager makes the offer, follow-up with a text as soon as possible to the completion of the offer call. Congratulate them! Offer to get on the phone with a candidate and talk through any remaining questions they might have. " },
+    num: 8, title: "Post-R3 debrief + offer", stage: "After R3",
+    medium: { icon: "ti-message", label: "Text (after offer delivery)", desc: "Assuming the hiring manager makes the offer, follow-up with a text as soon as possible to the completion of the offer call. Congratulate them! Offer to get on the phone with a candidate and talk through any remaining questions they might have." },
+    timing: "Offer call within 24–48 hours of the panel completing. If there will be a delay in the decision, a holding message to the candidate within 24 hours is essential — silence after a final round is one of the most damaging experience failures.",
     objectives: [
-      { id: "o2", desc: "Help the hiring manager present the opportunity in a way that accounts for what you've learned about the candidate's motivations. Echo these themes in your conversation with the candidate; push the right buttons. " },
+      { id: "o2", desc: "Help the hiring manager present the opportunity in a way that accounts for what you've learned about the candidate's motivations. Echo these themes in your conversation with the candidate; push the right buttons." },
       { id: "o3", desc: "Handle objections in real time. Use everything gathered across prior touchpoints to address hesitations directly and personally. If there's a competing offer, this is where you compete." },
     ]
   },
@@ -297,9 +295,10 @@ let openCards = new Set([1]);
 let store = {};
 
 TPS.forEach(tp => {
-  store[`medium-${tp.num}`] = tp.medium.desc;
+  store['medium-' + tp.num] = tp.medium.desc;
+  store['timing-' + tp.num] = tp.timing;
   tp.objectives.forEach(obj => {
-    store[`${tp.num}-${obj.id}`] = obj.desc;
+    store[tp.num + '-' + obj.id] = obj.desc;
   });
 });
 
@@ -310,8 +309,7 @@ function exportContent() {
     const key = el.dataset.key;
     if (key) store[key] = el.innerText;
   });
-  const output = JSON.stringify(store, null, 2);
-  navigator.clipboard.writeText(output).then(() => {
+  navigator.clipboard.writeText(JSON.stringify(store, null, 2)).then(() => {
     const el = document.getElementById('export-confirm');
     el.classList.add('show');
     setTimeout(() => el.classList.remove('show'), 3000);
@@ -343,53 +341,52 @@ function renderCards() {
     const visibleObjs = activeFilters.size === 0 ? tp.objectives : tp.objectives.filter(o => activeFilters.has(o.id));
     const isCardDimmed = activeFilters.size > 0 && visibleObjs.length === 0;
 
-    html += `<div class="tp-card" style="opacity:${isCardDimmed ? 0.3 : 1}">`;
-    html += `<div class="tp-header" onclick="toggleCard(${tp.num})">
-      <div class="tp-num">${tp.num}</div>
-      <div class="tp-title">${tp.title}</div>
-      <div class="tp-stage">${tp.stage}</div>
-      <i class="ti ${tp.medium.icon} tp-medium-icon"></i>
-      <i class="ti ti-chevron-down tp-chevron${isOpen ? ' open' : ''}"></i>
-    </div>`;
+    html += '<div class="tp-card" style="opacity:' + (isCardDimmed ? 0.3 : 1) + '">';
+    html += '<div class="tp-header" onclick="toggleCard(' + tp.num + ')">'
+      + '<div class="tp-num">' + tp.num + '</div>'
+      + '<div class="tp-title">' + tp.title + '</div>'
+      + '<div class="tp-stage">' + tp.stage + '</div>'
+      + '<i class="ti ' + tp.medium.icon + ' tp-medium-icon" aria-hidden="true"></i>'
+      + '<i class="ti ti-chevron-down tp-chevron' + (isOpen ? ' open' : '') + '"></i>'
+      + '</div>';
 
     if (isOpen) {
-      const mKey = `medium-${tp.num}`;
-      html += `<div class="tp-body open">
-        <div class="medium-row">
-          <i class="ti ${tp.medium.icon} medium-icon"></i>
-          <div style="flex:1">
-            <div class="medium-label">${tp.medium.label}</div>
-            <div class="editable" contenteditable="true" data-key="${mKey}"
-              onblur="save('${mKey}',this)"
-              onclick="event.stopPropagation()"
-            >${store[mKey]}</div>
-          </div>
-        </div>
-        <div class="obj-rows">`;
+      const mKey = 'medium-' + tp.num;
+      const tKey = 'timing-' + tp.num;
+      html += '<div class="tp-body open">'
+        + '<div class="medium-row">'
+        + '<i class="ti ' + tp.medium.icon + ' medium-icon" aria-hidden="true"></i>'
+        + '<div class="medium-inner">'
+        + '<div class="medium-label">' + tp.medium.label + '</div>'
+        + '<div class="editable" contenteditable="true" data-key="' + mKey + '" onblur="save(\'' + mKey + '\',this)" onclick="event.stopPropagation()">' + store[mKey] + '</div>'
+        + '<div class="medium-timing">'
+        + '<i class="ti ti-clock timing-icon" aria-hidden="true"></i>'
+        + '<div>'
+        + '<div class="timing-label">Timing</div>'
+        + '<div class="editable" contenteditable="true" data-key="' + tKey + '" onblur="save(\'' + tKey + '\',this)" onclick="event.stopPropagation()">' + store[tKey] + '</div>'
+        + '</div></div>'
+        + '</div></div>'
+        + '<div class="obj-rows">';
 
       for (const obj of visibleObjs) {
         const o = OBJS[obj.id];
-        const key = `${tp.num}-${obj.id}`;
-        html += `<div class="obj-row o${o.cls.slice(1)}-bg">
-          <div class="obj-dot o${o.cls.slice(1)}-dot"></div>
-          <div style="flex:1">
-            <div class="obj-label o${o.cls.slice(1)}-lbl">${o.label}</div>
-            <div class="editable" contenteditable="true" data-key="${key}"
-              onblur="save('${key}',this)"
-              onclick="event.stopPropagation()"
-            >${store[key]}</div>
-          </div>
-        </div>`;
+        const key = tp.num + '-' + obj.id;
+        html += '<div class="obj-row o' + o.cls.slice(1) + '-bg">'
+          + '<div class="obj-dot o' + o.cls.slice(1) + '-dot"></div>'
+          + '<div style="flex:1">'
+          + '<div class="obj-label o' + o.cls.slice(1) + '-lbl">' + o.label + '</div>'
+          + '<div class="editable" contenteditable="true" data-key="' + key + '" onblur="save(\'' + key + '\',this)" onclick="event.stopPropagation()">' + store[key] + '</div>'
+          + '</div></div>';
       }
 
       if (visibleObjs.length === 0) {
-        html += `<div style="font-size:12px;color:var(--text3);padding:4px 0">No objectives match the current filter.</div>`;
+        html += '<div style="font-size:12px;color:var(--text3);padding:4px 0">No objectives match the current filter.</div>';
       }
 
-      html += `</div><div class="edit-hint">Click any description to edit</div></div>`;
+      html += '</div><div class="edit-hint">Click any description to edit</div></div>';
     }
 
-    html += `</div>`;
+    html += '</div>';
   }
 
   list.innerHTML = html;
